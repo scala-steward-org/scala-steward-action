@@ -35,7 +35,7 @@ jobs:
         run: npm run build
 
       - name: Release new version
-        uses: int128/release-typescript-action@cd3a5b247d6f6b88a9473305a733d2b80f96a906 # v1.88.0
+        uses: int128/release-typescript-action@be4d64e4eaee99fbc70f1aa896999c83df5913c8 # v1.90.0
         with:
           major-version: 2
 
