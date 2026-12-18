@@ -6,6 +6,11 @@ on:
     branches-ignore: ['dependabot/**']
     types: [completed]
 
+permissions:
+  actions: read
+  contents: write
+  pull-requests: write
+
 jobs:
   release-snapshot-artifact:
     runs-on: ubuntu-latest

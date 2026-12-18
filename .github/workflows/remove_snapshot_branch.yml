@@ -5,6 +5,9 @@ on:
     types:
       - closed
 
+permissions:
+  contents: write
+
 jobs:
   delete-pr-branch:
     runs-on: ubuntu-latest
