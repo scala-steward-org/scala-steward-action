@@ -6,6 +6,11 @@ on:
     branches-ignore: ['dependabot/**']
     types: [completed]
 
+permissions:
+  actions: read
+  contents: write
+  pull-requests: write
+
 jobs:
   release-snapshot-artifact:
     runs-on: ubuntu-latest
@@ -20,9 +25,15 @@ jobs:
 
       - name: Extract PR number
         id: extract-pr-number
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           pr_number=$(cat ./PR_NUMBER)
-          echo "PR_NUMBER=$pr_number" >> $GITHUB_OUTPUT
+          [[ "$pr_number" =~ ^[0-9]+$ ]] || { echo "Invalid PR number: $pr_number"; exit 1; }
+          pr_head=$(gh pr view "$pr_number" -R "$GITHUB_REPOSITORY" --json headRefOid -q .headRefOid)
+          [[ "$pr_head" == "$HEAD_SHA" ]] || { echo "PR #$pr_number head ($pr_head) does not match the CI run ($HEAD_SHA)"; exit 1; }
+          echo "PR_NUMBER=$pr_number" >> "$GITHUB_OUTPUT"
 
       - name: Checkout project
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -30,7 +41,8 @@ jobs:
       - name: Checkout PR
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh pr checkout ${{ steps.extract-pr-number.outputs.PR_NUMBER }}
+          PR_NUMBER: ${{ steps.extract-pr-number.outputs.PR_NUMBER }}
+        run: gh pr checkout "$PR_NUMBER"
 
       - name: Download dist folder
         uses: dawidd6/action-download-artifact@eab87c9830c39eff17e5a6eadb20bfb4bc880477 # v27
