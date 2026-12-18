@@ -27,7 +27,7 @@ jobs:
           ref: master
           ssh-key: ${{ secrets.GIT_DEPLOY_KEY }}
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
 
@@ -38,7 +38,7 @@ jobs:
         run: npm run build
 
       - name: Release new version
-        uses: int128/release-typescript-action@cd3a5b247d6f6b88a9473305a733d2b80f96a906 # v1.88.0
+        uses: int128/release-typescript-action@be4d64e4eaee99fbc70f1aa896999c83df5913c8 # v1.90.0
         with:
           major-version: 2
 
