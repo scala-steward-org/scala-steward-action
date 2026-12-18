@@ -30,9 +30,15 @@ jobs:
 
       - name: Extract PR number
         id: extract-pr-number
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           pr_number=$(cat ./PR_NUMBER)
-          echo "PR_NUMBER=$pr_number" >> $GITHUB_OUTPUT
+          [[ "$pr_number" =~ ^[0-9]+$ ]] || { echo "Invalid PR number: $pr_number"; exit 1; }
+          pr_head=$(gh pr view "$pr_number" -R "$GITHUB_REPOSITORY" --json headRefOid -q .headRefOid)
+          [[ "$pr_head" == "$HEAD_SHA" ]] || { echo "PR #$pr_number head ($pr_head) does not match the CI run ($HEAD_SHA)"; exit 1; }
+          echo "PR_NUMBER=$pr_number" >> "$GITHUB_OUTPUT"
 
       - name: Code Coverage Report
         uses: irongut/CodeCoverageSummary@51cc3a756ddcd398d447c044c02cb6aa83fdae95 # v1.3.0
