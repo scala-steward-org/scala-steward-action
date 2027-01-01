@@ -35,21 +35,21 @@
     "@actions/io": "^3.0.2",
     "@actions/tool-cache": "^4.0.0",
     "@octokit/auth-app": "^8.3.1",
-    "@octokit/request": "^10.0.15"
+    "@octokit/request": "^10.0.19"
   },
   "devDependencies": {
     "@tsconfig/node24": "^24.0.6",
     "@types/js-yaml": "^4.0.9",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
     "all-contributors-cli": "^7.0.4",
-    "js-yaml": "^5.5.0",
+    "js-yaml": "^5.6.2",
     "markdown-toc-gen": "^1.2.0",
-    "oxfmt": "^0.80.0",
-    "oxlint": "^1.95.0",
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
     "ts-pattern": "^5.9.2",
-    "tsdown": "^0.23.7",
-    "typescript": "^7.0.2",
+    "tsdown": "^0.23.13",
+    "typescript": "^7.1.2",
     "vitest": "^5.0.3"
   }
 }
